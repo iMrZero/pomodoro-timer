@@ -1,0 +1,208 @@
+@import url("https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&family=Roboto:wght@100..900&display=swap");
+@layer reset ,pomodoro;
+@layer pomodoro {
+  body {
+    background-color: #18181b;
+    font-family: "Roboto", sans-serif;
+    min-height: 100dvh;
+    display: grid;
+    place-content: center;
+  }
+  button {
+    color: #fff;
+  }
+  .pomodoro {
+    max-width: 550px;
+    padding: 2rem;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    user-select: none;
+  }
+  .pomodoro__options {
+    & button {
+      margin-right: 8px;
+      font-size: 18px;
+      color: #ddd;
+      padding-inline: 0.5rem;
+      border-radius: 0.25rem;
+      transition: background-color 0.3s, color 0.3s;
+    }
+    & button:hover {
+      background-color: #dfdfdf;
+      color: #000;
+    }
+  }
+  .pomodoro__timer {
+    --w-h: 250px;
+    display: grid;
+    place-items: center;
+    width: var(--w-h);
+    height: var(--w-h);
+    border: 2px solid darkgoldenrod;
+    border-radius: 50%;
+    font-family: "Orbitron", sans-serif;
+    font-size: 32px;
+    position: relative;
+    cursor: pointer;
+    /* overflow: hidden; */
+    &::before {
+      content: "pause";
+      position: absolute;
+      top: 50%;
+      right: 0;
+      transform: translateY(-50%);
+      color: #fff;
+      font-size: 16px;
+      opacity: 0;
+      transition: opacity 0.3s, right 0.3s;
+    }
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: rgb(189 189 189 / 3%);
+      z-index: -1;
+      /* animation: grow 2s infinite; */
+    }
+    &:hover::before {
+      right: -92px;
+      opacity: 1;
+    }
+  }
+  .pomodoro__start {
+    background-color: #3f3f46;
+    padding-inline: 4rem;
+    padding-block: 0.5rem;
+    border-radius: 0.5rem;
+    text-transform: uppercase;
+    transition: box-shadow 0.3s;
+    &:hover {
+      box-shadow: 0px 5px 0px rgba(0, 0, 0, 0.4);
+    }
+  }
+}
+@layer reset {
+  /*
+ * Minimal & Modern CSS Reset
+ * Based on Normalize.css principles and modern best practices for a clean slate.
+ * Aims to reduce inconsistencies and provide a better default for design.
+ */
+
+  /* 1. Use a more intuitive box-sizing model */
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  /* 2. Remove default margin & padding */
+  /* This targets all common elements, allowing consistent spacing control. */
+  body,
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  p,
+  blockquote,
+  figure,
+  hr,
+  ol,
+  ul,
+  input,
+  textarea,
+  button,
+  select {
+    margin: 0;
+    padding: 0;
+  }
+
+  /* 3. Remove list styles on ul, ol elements with a class attribute */
+  /* Allows semantic use of lists without default bullets/numbers unless intended. */
+  ul[class],
+  ol[class] {
+    list-style: none;
+  }
+
+  /* 4. Make images easier to work with */
+  /* Ensure images are responsive and don't overflow their containers. */
+  img,
+  picture,
+  video,
+  canvas,
+  svg {
+    display: block;
+    max-width: 100%;
+  }
+
+  /* 5. Inherit fonts for form elements */
+  /* Ensures consistency with the document's font styles. */
+  input,
+  textarea,
+  button,
+  select {
+    font: inherit;
+  }
+
+  /* 6. Improve media defaults */
+  /* A more robust approach for media elements to prevent overflow */
+  img {
+    height: auto; /* Maintain aspect ratio */
+  }
+
+  /* 7. Remove all animations and transitions for people that prefer not to see them */
+  /* Accessibility feature. Implement a toggle in your UI for this if needed. */
+  @media (prefers-reduced-motion: reduce) {
+    html:focus-within {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0s !important;
+      transition-duration: 0s !important;
+      animation-iteration-count: 1 !important;
+    }
+  }
+
+  /* 8. Smoother font rendering (optional, may vary by preference/OS) */
+  body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* 9. Minimal base styling for the body */
+  /* Set a default line-height for better readability */
+  body {
+    min-height: 100vh;
+    line-height: 1.5;
+  }
+
+  /* 10. Anchor tags reset */
+  a {
+    text-decoration: none; /* Remove underline by default */
+    color: inherit; /* Inherit color from parent */
+  }
+
+  /* 11. Remove default button styles */
+  button {
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+}
+@keyframes grow {
+  from {
+    scale: 0;
+  }
+  to {
+    scale: 1;
+  }
+}
